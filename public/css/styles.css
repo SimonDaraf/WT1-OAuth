@@ -1,0 +1,35 @@
+.flash-alert {
+  width: 200px;
+  height: fit-content;
+  overflow-wrap: break-word;
+  padding: 10px;
+  border-radius: 10px;
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background-color: #dddddd;
+  pointer-events: none;
+  animation-name: flash-alert;
+  animation-delay: 1s;
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+}
+
+.success {
+  background-color: #4eff4e;
+}
+
+.danger {
+  background-color: #ff4e4e;
+}
+
+@keyframes flash-alert {
+  from {opacity: 1;}
+  to {opacity: 0;}
+}
+
+.inline-form {
+  display: inline;
+}

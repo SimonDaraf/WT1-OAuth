@@ -1,0 +1,109 @@
+<div class="container">
+  <div class="row">
+      <div class="col-md-10 mx-auto">
+        <% if (locals.groups && locals.groups?.length) { %>
+          <% for (const group of locals.groups) { %>
+            <div class="card mt-4">
+              <div class="card-header">
+                <div class="row">
+                  <% if (group.avatarUrl) { %>
+                    <div class="col-sm-1">
+                      <img class="img-fluid rounded float-start" src="<%=group.avatarUrl%>" alt="Group image">
+                    </div>
+                    <div class="col-sm-11">
+                      <a class="text-start h3 text-primary" href="<%=group.webUrl%>"> <%= group.name %> </a>
+                    </div>
+                  <% } else { %>
+                    <a class="text-start h3 text-primary" href="<%=group.webUrl%>"> <%= group.name %> </a>
+                  <% } %>
+                </div>
+                <h6 class="text-muted"><%= group.fullPath %></h6>
+
+                <div class="row">
+                  <div class="col-sm-6">
+                    <b>Projects</b>
+                  </div>
+                  <div class="col-sm-2">
+                    <b>Last commit</b>
+                  </div>
+                  <div class="col-sm-4"></div>
+                </div>
+              </div>
+              <% if (group.relatedProjects.projects && group.relatedProjects.projects.length) { %>
+                <% for (const project of group.relatedProjects.projects) { %>
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                      <div class="container">
+                        <div class="row">
+                          <div class="col-sm-6">
+                            <div class="row">
+                              <% if (project.avatarUrl) { %>
+                                <div class="col-sm-1">
+                                  <img class="img-fluid rounded float-start" src="<%=project.avatarUrl%>" alt="">
+                                </div>
+                                <div class="col-sm-11">
+                                  <a class="text-start h5 text-primary" href="<%=project.webUrl%>"> <%= project.name %> </a>
+                                </div>
+                              <% } else { %>
+                                <a class="text-start h5 text-primary" href="<%=project.webUrl%>"> <%= project.name %> </a>
+                              <% } %>
+                            </div>
+                            <p class="text-muted"><%= project.fullPath %></p>
+                          </div>
+                          <div class="col-sm-2">
+                            <p> <%= project.lastCommit.date %> </p>
+                          </div>
+                          <div class="col-sm-4">
+                            <% if (project.lastCommit.gravatar) { %>
+                              <div class="col-sm-1">
+                                <img class="img-fluid rounded float-start" src="<%=project.lastCommit.gravatar%>" alt="">
+                              </div>
+                              <div class="col-sm-11">
+                                <p class="text-start"><%= project.lastCommit.username %></p>
+                              </div>
+                            <% } else { %>
+                              <p class="text-start"><%= project.lastCommit.username %></p>
+                            <% } %>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                <% } %>
+                <% if (group.relatedProjects.hasMorePages) { %>
+                  <ul class="list-group list-group-flush">
+                    <div class="Container">
+                      <li class="list-group-item">
+                        <button class="btn btn-primary btn-sm text-decoration-line-through">Load more... <span class="badge badge-secondary">Not implemented</span></button>
+                      </li>
+                    </div>
+                  </ul>
+                <% } %>
+              <% } else { %>
+                <ul class="list-group list-group-flush">
+                  <div class="Container">
+                    <li class="list-group-item">
+                      <p>No projects...</p>
+                    </li>
+                  </div>
+                </ul>
+              <% } %>
+            </div>
+          <% } %>
+          <div class="d-flex justify-content-center mt-3">
+            <form class="col-2 d-flex justify-content-between" action="./group-projects" method="get">
+              <button class="btn btn-dark" name="cursor" value="" <% if (!locals.cursor) { %> disabled <% } %>>Back To First</button>
+              <button class="btn btn-dark" name="cursor" value="<%= locals.nextCursor ? locals.nextCursor : '' %>" <% if (!locals.nextCursor) { %> disabled <% } %>>Next</button>
+            </form>
+          </div>
+        <% } else { %>
+          <div class="card mt-5">
+            <div class="card-body text-center">
+              <h1 class="text-center">No groups</h1>
+            </div>
+          </div>
+        <% } %>
+        <div class="mt-3"></div>
+      </div>
+  </div>
+</div>
